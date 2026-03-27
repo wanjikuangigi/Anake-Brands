@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anake Brands — Creative Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FFFDF9;
+    --sand: #EDE8DF;
+    --terracotta: #C4714A;
+    --terracotta-light: #F0D5C4;
+    --forest: #3A5A40;
+    --ink: #1C1915;
+    --muted: #7A7570;
+    --border: rgba(28, 25, 21, 0.1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2.5rem;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--terracotta); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+  .nav-cta {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--terracotta);
+    color: var(--warm-white);
+    padding: 0.5rem 1.2rem;
+    border-radius: 2rem;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero {
+    min-height: 92vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 4rem 2.5rem 4rem;
+    gap: 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-text { }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    border: 1px solid var(--terracotta-light);
+    padding: 0.3rem 0.8rem;
+    border-radius: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+    color: var(--ink);
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+    line-height: 1.75;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--warm-white);
+    padding: 0.8rem 2rem;
+    border-radius: 2rem;
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    transition: background 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--terracotta); }
+
+  .btn-ghost {
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: color 0.2s;
+  }
+
+  .btn-ghost:hover { color: var(--ink); }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .service-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+
+  .service-card:hover {
+    transform: translateX(4px);
+  }
+
+  .service-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .icon-terra { background: var(--terracotta-light); }
+  .icon-forest { background: #C8DBC9; }
+  .icon-sand { background: var(--sand); }
+  .icon-blue { background: #CADCE8; }
+
+  .service-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .service-sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.15rem;
+  }
+
+  .card-offset {
+    margin-left: 2rem;
+  }
+
+  .card-offset-2 {
+    margin-left: 4rem;
+  }
+
+  /* SECTION BASE */
+  section {
+    padding: 5rem 2.5rem;
+  }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+
+  .about-body {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .about-body p + p { margin-top: 1rem; }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .stat-block {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    padding: 1.5rem;
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 300;
+    color: var(--terracotta);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* SERVICES */
+  .services-bg { background: var(--ink); }
+
+  .services-bg h2,
+  .services-bg .section-label { color: var(--terracotta-light); }
+
+  .services-bg .section-label { opacity: 0.7; }
+
+  .services-intro {
+    color: rgba(255,255,255,0.55);
+    max-width: 500px;
+    margin-bottom: 3rem;
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 1rem;
+    overflow: hidden;
+  }
+
+  .svc-item {
+    padding: 2rem 1.8rem;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.02);
+    transition: background 0.2s;
+  }
+
+  .svc-item:hover { background: rgba(255,255,255,0.05); }
+
+  .svc-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--terracotta);
+    margin-bottom: 0.8rem;
+    opacity: 0.7;
+  }
+
+  .svc-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 0.5rem;
+  }
+
+  .svc-desc {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.6;
+  }
+
+  /* PROCESS */
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .step {
+    position: relative;
+  }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--terracotta-light);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .step-title {
+    font-weight: 500;
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+    color: var(--ink);
+  }
+
+  .step-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--terracotta);
+    text-align: center;
+  }
+
+  .cta-section h2 {
+    color: var(--warm-white);
+    margin-bottom: 1rem;
+  }
+
+  .cta-desc {
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--warm-white);
+    color: var(--terracotta);
+    padding: 0.9rem 2.5rem;
+    border-radius: 2rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: opacity 0.2s;
+  }
+
+  .cta-btn:hover { opacity: 0.9; }
+
+  .subtle-note {
+    margin-top: 1.5rem;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.4);
+    padding: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.04em;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .footer-links a {
+    color: rgba(255,255,255,0.35);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: rgba(255,255,255,0.7); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; padding: 3rem 1.5rem; gap: 2.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    section { padding: 3.5rem 1.5rem; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Anake<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Let's work together</a>
+</nav>
+
+<!-- HERO -->
+<section style="padding: 0; background: var(--cream);">
+  <div class="hero">
+    <div class="hero-text">
+      <div class="hero-tag">Boutique international studio</div>
+      <h1>Where <em>stories</em> become<br>brands that move people</h1>
+      <p class="hero-desc">Anake Brands is a creative studio offering presentation design, brand strategy, storytelling, and more — for founders, creators, and businesses who want work that actually lands.</p>
+      <div class="hero-actions">
+        <a href="#services" class="btn-primary">Explore what we do</a>
+        <a href="#contact" class="btn-ghost">Start a conversation →</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="service-card">
+        <div class="service-icon icon-terra">🎨</div>
+        <div>
+          <div class="service-label">Presentation Design</div>
+          <div class="service-sub">Pitch decks · Brand decks · Reports</div>
+        </div>
+      </div>
+      <div class="service-card card-offset">
+        <div class="service-icon icon-forest">✍️</div>
+        <div>
+          <div class="service-label">Brand Strategy & Storytelling</div>
+          <div class="service-sub">Identity · Voice · Narrative</div>
+        </div>
+      </div>
+      <div class="service-card card-offset-2">
+        <div class="service-icon icon-blue">📚</div>
+        <div>
+          <div class="service-label">Children's Books & Illustration</div>
+          <div class="service-sub">Writing · Proofreading · Visual direction</div>
+        </div>
+      </div>
+      <div class="service-card card-offset">
+        <div class="service-icon icon-sand">🖋️</div>
+        <div>
+          <div class="service-label">Creative Writing & Copywriting</div>
+          <div class="service-sub">Long-form · Scripts · Editorial</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background: var(--warm-white); border-top: 1px solid var(--border);">
+  <div class="section-inner">
+    <div class="section-label">About the studio</div>
+    <h2>Creative work that<br>travels well</h2>
+    <div class="about-grid">
+      <div class="about-body">
+        <p>Anake Brands is an international creative studio built on the belief that good work doesn't need a timezone. Based in Nairobi, we serve clients across the UK, UAE, and US with the same care and craft as a local partner — just without the agency overhead.</p>
+        <p>We're a boutique operation. That means you get direct access to the person doing the work, a sharp creative eye, and turnarounds that actually respect your schedule.</p>
+        <p>Whether you need a pitch deck that converts, a children's book manuscript that sings, or a brand voice that finally sounds like you — this is the studio for it.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-block">
+          <div class="stat-num">13+</div>
+          <div class="stat-label">Years of professional experience across creative & operations</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">3</div>
+          <div class="stat-label">International markets served — UK, UAE, US</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Boutique — you work directly with the creative lead</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Timezones covered — async-first, always responsive</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services-bg">
+  <div class="section-inner">
+    <div class="section-label">What we do</div>
+    <h2>Our services</h2>
+    <p class="services-intro">A full creative menu — from the first sketch of a strategy to the final proofread of a manuscript. We go wide but never thin.</p>
+    <div class="services-grid">
+      <div class="svc-item">
+        <div class="svc-num">01</div>
+        <div class="svc-title">Presentation Design</div>
+        <div class="svc-desc">Pitch decks, brand decks, investor presentations, and reports that look as good as the idea inside them.</div>
+      </div>
+      <div class="svc-item">
+        <div class="svc-num">02</div>
+        <div class="svc-title">Brand Strategy</div>
+        <div class="svc-desc">Positioning, voice, messaging, and identity work for brands who want to mean something — not just exist.</div>
+      </div>
+      <div class="svc-item">
+        <div class="svc-num">03</div>
+        <div class="svc-title">Storytelling & Copywriting</div>
+        <div class="svc-desc">Long-form content, brand narratives, scripts, editorial copy. Words that earn attention.</div>
+      </div>
+      <div class="svc-item">
+        <div class="svc-num">04</div>
+        <div class="svc-title">Graphic Design</div>
+        <div class="svc-desc">Visual identities, print materials, digital assets, and brand collateral with a considered aesthetic.</div>
+      </div>
+      <div class="svc-item">
+        <div class="svc-num">05</div>
+        <div class="svc-title">Children's Books</div>
+        <div class="svc-desc">Writing, proofreading, and illustration direction for children's books that parents want to read twice.</div>
+      </div>
+      <div class="svc-item" style="border-right: none;">
+        <div class="svc-num">06</div>
+        <div class="svc-title">Creative Writing</div>
+        <div class="svc-desc">Fiction, narrative non-fiction, ghostwriting, and editorial projects that require craft and patience.</div>
+      </div>
+    </div>
+    <p style="margin-top: 1.5rem; font-size: 0.78rem; color: rgba(255,255,255,0.3); font-style: italic;">We also support select clients with residential property operations advisory. Ask us about it.</p>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" style="background: var(--cream);">
+  <div class="section-inner">
+    <div class="section-label">How we work</div>
+    <h2>Straightforward,<br>start to finish</h2>
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">Discovery</div>
+        <div class="step-desc">A focused conversation to understand your goals, audience, and what success looks like for your project.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">Proposal</div>
+        <div class="step-desc">A clear scope, timeline, and quote. No surprises. You approve before anything begins.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">Creation</div>
+        <div class="step-desc">The work. You'll get visibility at key milestones, not just a final file dropped in your inbox.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-title">Delivery</div>
+        <div class="step-desc">Final files, revision rounds included, and a handoff that actually makes sense to use.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="cta-section">
+  <div class="section-inner" style="text-align: center;">
+    <div class="section-label" style="color: rgba(255,255,255,0.6);">Ready when you are</div>
+    <h2>Let's make something<br>worth talking about</h2>
+    <p class="cta-desc">Whether you have a brief or just a vague idea — reach out. First conversations are free, always.</p>
+    <a href="mailto:hello@anakebrands.com" class="cta-btn">Get in touch</a>
+    <p class="subtle-note">hello@anakebrands.com · Based in Nairobi, serving the world</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Anake Brands</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#process">Process</a>
+    <a href="https://wanjikuangigi.github.io/Presentation-designer" target="_blank">Portfolio</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div>© 2026 Anake Brands</div>
+</footer>
+
+</body>
+</html>
